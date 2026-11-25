@@ -105,14 +105,15 @@ open class SimpleHeZuoHeroDoing : HeroDoing(0, FLAG_GUANKA or FLAG_KEYEVENT) {
         fullHeros: List<HeroBean>,
         downHeros: List<HeroBean>? = null,
         zhuangbei: (() -> Boolean)? = null,
-        delay: Long = 1000L
+        delay: Long = 1000L,
+        useGuang: Boolean = true
     ) {
         addGuanDeal(guan) {
             over {
                 fulls(*fullHeros.toTypedArray()) && zhuangbei?.invoke() ?: true
             }
             chooseHero {
-                upAny(*fullHeros.toTypedArray(), zhuangbei = zhuangbei)
+                upAny(*fullHeros.toTypedArray(), zhuangbei = zhuangbei,useGuang = useGuang)
             }
             onStart {
                 downHeros?.forEach {

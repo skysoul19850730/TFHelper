@@ -119,13 +119,13 @@ class Ay139(val heroDoing: BaseAnYueHeroDoing, val test: Boolean = true) : AnSub
                     }
                     onStart {
                         guanStartTime = System.currentTimeMillis()
-                        var time = guanStartTime + 16000
+                        var time = guanStartTime + 20000
                         fengCheckTimeList.add(time)
-                        time = time + 10000
+                        time = time + 8000
                         fengCheckTimeList.add(time)
-                        time = time + 10000
+                        time = time + 8000
                         fengCheckTimeList.add(time)
-                        time = time + 10000
+                        time = time + 8000
                         fengCheckTimeList.add(time)
                         autoShibie()
                     }

@@ -93,6 +93,17 @@ class AYWuZhanHeroDoingZQ5 : BaseAnYueHeroDoing() {
 
         add149(feiting,gugu)
 
+        addGuanDeal(151) {
+            over { sishen.isInCar() }
+            chooseHero { upAny(sishen) }
+            onStart {
+                carDoing.downHero(tuling)
+            }
+        }
+
+        //战将会轻易打爆牌
+        addGuanDealWithHerosFull(171, listOf(tianshi), listOf(zhanjiang), useGuang = false)
+
         curGuanDeal = guanDealList.get(0)
     }
 

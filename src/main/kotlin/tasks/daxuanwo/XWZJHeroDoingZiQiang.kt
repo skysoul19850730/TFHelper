@@ -26,7 +26,7 @@ class XWZJHeroDoingZiQiang : BaseSimpleXWHeroDoing() {
         heros = arrayListOf(nvwang, zhanjiang, xuemo, feiting, gugu, hunqiu, huanqiu, tieqi, guangqiu, xiaoye)
         addGuanDeal(0) {
             over {
-                fulls(zhanjiang, gugu, feiting, hunqiu, xuemo, xiaoye, tieqi)
+                fulls(zhanjiang, gugu, feiting, nvwang, xuemo, xiaoye, tieqi)
             }
             chooseHero {
                 if (!zhanjiang.isInCar()) {
@@ -48,7 +48,7 @@ class XWZJHeroDoingZiQiang : BaseSimpleXWHeroDoing() {
 
         changeZhuangbei(31, { yandou })
 
-        gudingShuaQiuTask("hunqiu",39,2500)
+//        gudingShuaQiuTask("hunqiu",39,2500)
 
         add49WithQiu(feiting,hunqiu,2500)
 
