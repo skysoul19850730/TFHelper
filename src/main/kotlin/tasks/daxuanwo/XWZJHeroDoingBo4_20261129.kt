@@ -4,7 +4,7 @@ import data.HeroCreator
 import kotlinx.coroutines.delay
 import java.awt.event.KeyEvent
 
-class XWZJHeroDoingBo4 : BaseSimpleXWHeroDoing() {
+class XWZJHeroDoingBo4_20261129 : BaseSimpleXWHeroDoing() {
     val xuemo = HeroCreator.xuemo.create()
     val zhanjiang = HeroCreator.zhanjiang.create()
     val bingniao = HeroCreator.bingniao.create()
