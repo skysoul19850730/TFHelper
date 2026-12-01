@@ -22,6 +22,7 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.Date
 import kotlin.math.abs
+import tasks.huodong.fengyun.FYHero1
 
 object HuodongUtil {
     var state = mutableStateOf(false)
@@ -54,7 +55,7 @@ object HuodongUtil {
 
 
 
-    var huodongStartTime = LocalDate.of(2026, 6, 23)
+    var huodongStartTime = LocalDate.of(2026, 12, 1)
     var perCircleDate = 7// 7天一轮，担心不是七天
     private fun getHuodongDoing():HeroDoing?{
         if(mModel == 1002){
@@ -66,7 +67,7 @@ object HuodongUtil {
         var today = LocalDate.now()
         var dayDt = abs( ChronoUnit.DAYS.between(today, huodongStartTime).toInt())
         return when(dayDt%perCircleDate){
-            0-> QiuXiang2Day1()
+            0-> FYHero1()
             1-> QiuXiang2Day2()
             2-> QiuXiang2Day3()
             3-> QiuXiang2Day4()
