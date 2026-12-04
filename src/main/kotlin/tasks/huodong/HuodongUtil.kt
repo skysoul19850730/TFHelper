@@ -23,6 +23,9 @@ import java.time.temporal.ChronoUnit
 import java.util.Date
 import kotlin.math.abs
 import tasks.huodong.fengyun.FYHero1
+import tasks.huodong.fengyun.FYHero2
+import tasks.huodong.fengyun.FYHero3
+import tasks.huodong.fengyun.FYHero4
 
 object HuodongUtil {
     var state = mutableStateOf(false)
@@ -68,9 +71,9 @@ object HuodongUtil {
         var dayDt = abs( ChronoUnit.DAYS.between(today, huodongStartTime).toInt())
         return when(dayDt%perCircleDate){
             0-> FYHero1()
-            1-> QiuXiang2Day2()
-            2-> QiuXiang2Day3()
-            3-> QiuXiang2Day4()
+            1-> FYHero2()
+            2-> FYHero3()
+            3-> FYHero4()
             4-> QiuXiang2Day5()
             5-> QiuXiang2Day6()
             6-> QiuXiang2Day7()

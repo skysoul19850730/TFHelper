@@ -17,7 +17,7 @@ open class BaseFengYun : SimpleHeZuoHeroDoing() {
 
     override fun initHeroes() {
         addGuanDeal(0) {
-            over { !running }
+            over { fulls(*upHeros.toTypedArray())}
             chooseHero {
                 upAny(upHeros)
             }
