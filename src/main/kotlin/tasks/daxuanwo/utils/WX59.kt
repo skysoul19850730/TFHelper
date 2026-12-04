@@ -45,10 +45,17 @@ object WX59 {
                 logList(list)
             }
 
-            if(autoClick) {
-                delay(12000)
-                list.forEach {
+            var allRight = true
+            list.forEach {
+                if(it<=0){
+                    allRight = false
+                }
+            }
 
+
+            if(autoClick && allRight) {
+                delay(11000)
+                list.forEach {
                     clickKey(it.toString())
                     delay(100)
                 }
