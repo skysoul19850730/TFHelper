@@ -39,7 +39,10 @@ dependencies {
 //        annotationProcessor 'org.projectlombok:lombok:1.18.24' // 使用最新版本
     implementation("org.usb4java:usb4java:1.3.0")
 
-
+    // 1. 核心 API 包（必须）
+    implementation("io.github.mymonstercat:rapidocr:0.0.7")
+// 2. ONNX 推理引擎平台包（自动适配 Win/Linux/Mac）
+    implementation("io.github.mymonstercat:rapidocr-onnx-platform:0.0.7")
 }
 
 tasks.withType<KotlinCompile>() {
