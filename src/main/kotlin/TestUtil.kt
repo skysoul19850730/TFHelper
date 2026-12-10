@@ -1,34 +1,33 @@
-import data.Config
-import androidx.compose.ui.window.WindowPosition.PlatformDefault.y
 import data.MRect
-import data.toHSB
 import data.toHSBFirst
-import kotlinx.coroutines.*
-import model.CarDoing
-import net.sourceforge.tess4j.util.ImageHelper.getScaledInstance
-import opencv.*
-import org.opencv.core.Core
-import org.opencv.core.Mat
-import org.opencv.core.Rect
-import org.opencv.core.Scalar
-import org.opencv.imgcodecs.Imgcodecs
-import org.opencv.imgproc.Imgproc
-import tasks.XueLiang
-import tasks.daxuanwo.utils.WX89
-import utils.ImgUtil
-import utils.ImgUtil.forEach
-import utils.MRobot
+import io.github.mymonstercat.Model
+import io.github.mymonstercat.ocr.InferenceEngine
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.File
+import javax.imageio.ImageIO
+import utils.ImgUtil.forEach
+
 
 fun main() {
-    try {
-        Class.forName("nu.pattern.OpenCV")
-        nu.pattern.OpenCV.loadLocally()
-    } catch (e: Exception) {
-        System.loadLibrary(org.opencv.core.Core.NATIVE_LIBRARY_NAME)
+    val ocr = InferenceEngine.getInstance(Model.ONNX_PPOCR_V4)
+
+    val TEMP_FILE = File(System.getProperty("java.io.tmpdir"), "rapid_ocr_tmp.png")
+    if (!TEMP_FILE.exists()) TEMP_FILE.createNewFile();
+
+    val folder = File("D:\\projects\\ideas\\TFHelper\\src\\main\\resources\\xiaochengxu\\xuanwo")
+    for(file in folder.listFiles().take(1)) {
+        val img = getImageFromFile(file)
+        ImageIO.write(img,"png",TEMP_FILE)
+        println( ocr.runOcr(TEMP_FILE.absolutePath).strRes)
     }
+
+//    try {
+//        Class.forName("nu.pattern.OpenCV")
+//        nu.pattern.OpenCV.loadLocally()
+//    } catch (e: Exception) {
+//        System.loadLibrary(org.opencv.core.Core.NATIVE_LIBRARY_NAME)
+//    }
     val start = System.currentTimeMillis()
 
 //    var carDoing = CarDoing(0, CarDoing.CheType_MaChe)
@@ -71,9 +70,20 @@ fun main() {
 //    getKeyImg()
 //    getSmallImg()
 
-    while(System.currentTimeMillis() - start<10000){
-        Thread.sleep(1000)
+
+
+
+
+
+    for(file in folder.listFiles()) {
+        val img = getImageFromFile(file)
+        ImageIO.write(img,"png",TEMP_FILE)
+        println( ocr.runOcr(TEMP_FILE.absolutePath).strRes)
     }
+
+//    while(System.currentTimeMillis() - start<10000){
+//        Thread.sleep(1000)
+//    }
 
 
     println("耗时:${System.currentTimeMillis() - start}毫秒")
