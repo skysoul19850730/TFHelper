@@ -55,7 +55,7 @@ object HeroCreator{
     val longquan = HeroBuilder("longquan")
     val longwang = HeroBuilder("longwang")
     val lvgong = HeroBuilder("lvgong")
-    val maomi = HeroBuilder("maomi")
+    val maomi = HeroBuilder("maomi", isMohua = true)
     val mengyan = HeroBuilder("mengyan")
     val miyun = HeroBuilder("miyun")
     val moqiu = HeroBuilder("moqiu", needCar = false)

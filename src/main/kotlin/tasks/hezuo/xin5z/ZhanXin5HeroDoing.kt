@@ -21,12 +21,12 @@ class ZhanXin5HeroDoing : SimpleHeZuoHeroDoing() {//默认赋值0，左边，借
     val tieqi = HeroCreator.tieqi.create()
     val gugu = HeroCreator.gugu.create()
     val yuren = HeroCreator.wangjiang.create()
-    val niutou2 = HeroCreator.niutou.create()
+    val niutou2 = HeroCreator.xiaoye.create()
     val gongjiang = HeroCreator.gongjiang.create()
     val maomi = HeroCreator.maomi.create()
     val guangqiu = HeroCreator.guangqiu.create()
     val huanqiu = HeroCreator.huanqiu.create()
-    val baoku = HeroCreator.baoku.create()
+    val baoku = HeroCreator.shexian.create()
 
 
     override fun initHeroes() {

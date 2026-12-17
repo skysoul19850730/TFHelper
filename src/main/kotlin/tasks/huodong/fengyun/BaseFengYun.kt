@@ -13,7 +13,7 @@ open class BaseFengYun : SimpleHeZuoHeroDoing() {
 
     var state = 0
 
-    val autoCaiji = true
+    val autoCaiji = false
 
     override fun initHeroes() {
         addGuanDeal(0) {

@@ -48,7 +48,7 @@ class Ay139(val heroDoing: BaseAnYueHeroDoing, val test: Boolean = true) : AnSub
                     chooseHero {
 
                         if (state == 0) {
-                            delay(fengCheckTimeList.get(curBottomIndex) - 500 - System.currentTimeMillis())
+                            delay(fengCheckTimeList.get(curBottomIndex) - 1000 - System.currentTimeMillis())
                             state = 1
                             lastBing = System.currentTimeMillis()
                             return@chooseHero indexOf(bingqiu)
@@ -121,11 +121,11 @@ class Ay139(val heroDoing: BaseAnYueHeroDoing, val test: Boolean = true) : AnSub
                         guanStartTime = System.currentTimeMillis()
                         var time = guanStartTime + 20000
                         fengCheckTimeList.add(time)
-                        time = time + 8000
+                        time = time + 7500
                         fengCheckTimeList.add(time)
-                        time = time + 8000
+                        time = time + 7500
                         fengCheckTimeList.add(time)
-                        time = time + 8000
+                        time = time + 7500
                         fengCheckTimeList.add(time)
                         autoShibie()
                     }

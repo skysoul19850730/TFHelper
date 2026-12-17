@@ -24,8 +24,8 @@ abstract class BaseAnYueHeroDoing() : SimpleHeZuoHeroDoing() {
 
     override fun onGuanChange(guan: Int) {
         super.onGuanChange(guan)
-        if(guan in listOf(139,149)){
-            App.startAutoSave(200)
+        if(guan in listOf(179,189)){
+            App.startAutoSave(50)
         }else{
             App.stopAutoSave()
         }

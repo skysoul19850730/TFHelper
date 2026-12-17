@@ -2,85 +2,94 @@ package tasks.daxuanwo
 
 import data.HeroBean
 import data.HeroCreator
+import kotlinx.coroutines.delay
 import java.awt.event.KeyEvent
 
 class XWZJHeroDoingJing1 : BaseSimpleXWHeroDoing() {
-    val yanmo = HeroCreator.yanmo.create()
-    val bingniao = HeroCreator.bingniao.create()
+    val xuemo = HeroCreator.xuemo.create()
+    val zhanjiang = HeroCreator.zhanjiang.create()
     val tianshi = HeroCreator.tianshi.create()
     val xiaoye = HeroCreator.xiaoye.create()
     val feiting = HeroCreator.feiting.create()
-    val moqiu = HeroCreator.moqiu.create()
+    val jiaonv = HeroCreator.jiaonv.create()
+    val dianfa = HeroCreator.dianfa.create()
+
+    val hunqiu = HeroCreator.hunqiu.create()
     val sishen = HeroCreator.sishen.create()
 
-    val huanqiu = HeroCreator.huanqiu.create()
-    val gugu = HeroCreator.gugu.create()
-    val guangqiu = HeroCreator.guangqiu.create()
+    val haiyao = HeroCreator.haiyao.create()
 
+    var lastHun = 0L
 
+    private suspend fun backHun(index: Int): Int {
+        if (index > -1) {
+            if (System.currentTimeMillis() - lastHun > 2000) {
+                lastHun = System.currentTimeMillis()
+                return index
+            } else {
+                delay(2000 - (System.currentTimeMillis() - lastHun))
+                lastHun = System.currentTimeMillis()
+                return index
+            }
+        }
+        return index
+    }
     override fun initHeroes() {
         super.initHeroes()
         auto59 = true
+        g49StartBoss = {
+            var index = it.indexOf(hunqiu)
+            backHun(index)
+        }
 //        auto79 = true
         heros = arrayListOf(
-            sishen, bingniao, huanqiu, moqiu, yanmo, gugu, feiting, tianshi, guangqiu, xiaoye
+            sishen, zhanjiang, dianfa, hunqiu, xuemo, jiaonv, feiting, tianshi, haiyao, xiaoye
         )
         addGuanDeal(0) {
             over {
-                fulls(tianshi, gugu, bingniao, sishen, yanmo, xiaoye, feiting)
+                fulls(tianshi, jiaonv, zhanjiang, dianfa, xuemo, xiaoye, feiting)
             }
             chooseHero {
-                val list4 = listOf(bingniao, gugu, sishen, xiaoye)
-                val listNotIn = list4.filter { it.position < 0 }
-                val listIn = list4.filter { it.position>=0 }
-                if (carDoing.openCount() > 4) {
-
-                    //优先上没上的
-                    upAny(arrayListOf<HeroBean>().apply {
-                        add(feiting)
-                        addAll(listNotIn)
-                        addAll(listIn)
-                    })
-                } else if (carDoing.openCount() > 2) {
-                    upAny(arrayListOf<HeroBean>().apply {
-                        add(feiting)
-                        add(tianshi)
-                        add(yanmo)
-                        addAll(listIn)
-                    })
-                } else{
-                    upAny(tianshi,bingniao,gugu,xiaoye,sishen,yanmo,feiting)
+                val list = arrayListOf(xuemo,tianshi, zhanjiang, jiaonv, xiaoye, dianfa)
+                if(feiting.isInCar()){
+                    list.add(feiting)
+                }else{
+                    list.add(0,feiting)
                 }
+                upAny(*list.toTypedArray())
             }
         }
 
-        changeZhuangbei(21,{yandou})
+        addGuanDealWithHerosFull(46, listOf(haiyao), listOf(tianshi))
 
-//        addGuanDeal(31){
-//            over { yanmo.isInCar() && yanmo.currentLevel<3 }
-//            chooseHero {
-//                upAny(yanmo)
-//            }
-//            onStart {
-//                carDoing.downHero(yanmo)
-//            }
-//        }
-
-        add49WithQiu(yanmo,moqiu,5000L)
+//        add49WithQiu(feiting, hunqiu, 2500L)
+        add49(feiting)
 
         //内部实际是52关开始
-//        add50(listOf(huanqiu, yanmo, feiting, bingniao, sishen, xiaoye, tianshi), listOf(bingniao, tianshi))
+//        add50(listOf(dianfa, xuemo, feiting, zhanjiang, sishen, xiaoye, tianshi), listOf(zhanjiang, tianshi))
 
-        changeZhuangbei(51,{longxin})
-
+//        changeZhuangbei(51,{longxin})
+        addGuanDealWithHerosFull(51, listOf(tianshi), listOf(haiyao))
 //        add69()
 //        g69State = 1//跟波打，上来就是1  下卡，等掉血上去抗个无敌就可以了，就不需要快捷键上下卡了
 
-//        addGuanDealWithHerosFull(70, listOf(gugu), listOf(yanmo))
+//        addGuanDealWithHerosFull(70, listOf(jiaonv), listOf(xuemo))
 
-//        addGuanDealWithHerosFull(82, listOf(yanmo), listOf(gugu))
+//        addGuanDealWithHerosFull(82, listOf(xuemo), listOf(jiaonv))
 
-        addGuanDeal(80){
+//        addGuanDeal(77) {
+//            over { sishen.isInCar() }
+//            chooseHero { upAny(sishen) }
+//            onStart {
+//                carDoing.downHero(tianshi)
+//            }
+//        }
+        gudingShuaQiuTask("hunqiu",69,1600, overGuan = 70)
+        addGuanDealWithHerosFull(75, listOf(sishen), listOf(tianshi))
+
+        gudingShuaQiuTask("hunqiu",78,1600, overGuan = 80)
+
+        addGuanDeal(80) {
             onlyDo {
                 carDoing.carps.forEach {
                     it.downHero()

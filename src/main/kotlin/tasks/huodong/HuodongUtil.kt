@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateOf
 import tasks.CustomHeroDoing
 import tasks.HeroDoing
 import tasks.huodong.fengbao.*
+import tasks.huodong.fengyun.*
 import tasks.huodong.huangfeihong.*
 import tasks.huodong.qiuxiang.QiuXiangDay2
 import tasks.huodong.qiuxiang.QiuXiangDay3
@@ -22,10 +23,6 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.Date
 import kotlin.math.abs
-import tasks.huodong.fengyun.FYHero1
-import tasks.huodong.fengyun.FYHero2
-import tasks.huodong.fengyun.FYHero3
-import tasks.huodong.fengyun.FYHero4
 
 object HuodongUtil {
     var state = mutableStateOf(false)
@@ -74,10 +71,10 @@ object HuodongUtil {
             1-> FYHero2()
             2-> FYHero3()
             3-> FYHero4()
-            4-> QiuXiang2Day5()
-            5-> QiuXiang2Day6()
-            6-> QiuXiang2Day7()
-            else-> HFHHero7()
+            4-> FYHero5()
+            5-> FYHero6()
+            6-> FYHero7()
+            else-> FYHero6()
         }
     }
 }
