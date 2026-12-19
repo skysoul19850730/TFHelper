@@ -451,7 +451,7 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
                         XueLiang.observerXueDown(0.4f) {
                             g69State != 1 || curGuan > 69
                         }
-                        delay(500)
+                        delay(1000)
                         g69State = 0
 
                         return@chooseHero ind

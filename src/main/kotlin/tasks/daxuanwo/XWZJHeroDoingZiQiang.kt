@@ -80,7 +80,7 @@ class XWZJHeroDoingZiQiang : BaseSimpleXWHeroDoing() {
         addGuanDealWithHerosFull(51, listOf(feiting,sishen), listOf(haiyao))
         add69(hunqiu = hunqiu)
 
-        gudingShuaQiuTask("hunqiu",78,80)
+        gudingShuaQiuTask("hunqiu",78,2500, overGuan = 80)
 
         addGuanDeal(80) {
             onlyDo {

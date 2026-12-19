@@ -18,7 +18,7 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
     val gugu = HeroCreator.gugu.create()
     val wangjiang = HeroCreator.wangjiang.create()
     val jiaonv = HeroCreator.jiaonv.create()
-    val yuren = HeroCreator.xuemo.create()
+    val xuemo = HeroCreator.xuemo.create()
     val feiting = HeroCreator.feiting.create()
     val tianshi = HeroCreator.tianshi.create()
 
@@ -36,7 +36,7 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
             gugu,
             wangjiang,
             jiaonv,
-            yuren,
+            xuemo,
             feiting,
             tianshi,
             huanqiu,
@@ -46,15 +46,15 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
 
         addGuanDeal(0) {
             over {
-                fulls(zhanjiang, yuren, jiaonv, feiting, tianshi, gugu, tieqi) && longxin
+                fulls(zhanjiang, xuemo, jiaonv, feiting, tianshi, gugu, tieqi) && longxin
             }
             chooseHero {
                 if (zhanjiang.isInCar()) {
-                    upAny(tianshi, zhanjiang, tieqi, yuren, gugu, jiaonv, feiting, zhuangbei = { longxin })
+                    upAny(tianshi, zhanjiang, tieqi, xuemo, gugu, jiaonv, feiting, zhuangbei = { longxin })
                 } else upAny(zhanjiang, feiting)
             }
         }
-        changeZhuangbei(101){yandou}
+        changeZhuangbei(101) { yandou }
         addGuanDeal(109) {
             over {
                 curGuan > 109
@@ -78,9 +78,9 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
             })
         )
         guanDealList.add(GuanDeal(130, isOver = {
-            fulls(zhanjiang, gugu, tieqi, jiaonv, yuren, wangjiang, feiting) && yandou
+            fulls(zhanjiang, gugu, tieqi, jiaonv, xuemo, wangjiang, feiting) && yandou
         }, chooseHero = {
-            upAny(zhanjiang, gugu, tieqi, jiaonv, yuren, wangjiang, feiting, zhuangbei = { yandou })
+            upAny(zhanjiang, gugu, tieqi, jiaonv, xuemo, wangjiang, feiting, zhuangbei = { yandou })
         }, onGuanDealStart = {
             stopChuanZhangOberserver()
             carDoing.downHero(tianshi)
@@ -106,7 +106,7 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
             GuanDeal(189, isOver = { curGuan > 189 },
                 chooseHero = {
                     delay(500)
-                    val ind = upAny(tieqi, zhanjiang, yuren, jiaonv, tianshi, gugu, feiting)
+                    val ind = upAny(tieqi, zhanjiang, xuemo, jiaonv, tianshi, gugu, feiting)
                     if (ind < 0 && !isRenwu) {
                         upAny(guangqiu)
                     } else ind
@@ -138,8 +138,8 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
                 "白球撞上后 按3 进入监听点名，期间可以按数字键盘进行下卡，点名结束后，可以按3重新进入白球卡阶段（下萨满补到3星）"
         })
 
-
-        addGuan210(arrayListOf(tieqi,yuren , gugu, tianshi, jiaonv, zhanjiang))
+        //副卡也上血魔，战将铁骑就不能下了，否则没5战破盾
+        addGuan210(arrayListOf(tieqi, xuemo, gugu, zhanjiang, tianshi, jiaonv))
         curGuanDeal = guanDealList.first()
     }
 
@@ -158,12 +158,12 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
             if (tianshi.isFull()) {
                 carDoing.downHero(tianshi)
             }
-//            if (yuren.isFull()) {
-//                carDoing.downHero(yuren)
+//            if (xuemo.isFull()) {
+//                carDoing.downHero(xuemo)
 //            }
 
-            if (tieqi.currentLevel < 3 || tianshi.currentLevel < 3 || yuren.currentLevel < 3) {
-                val list = arrayListOf(tieqi, tianshi, yuren).filter {
+            if (tieqi.currentLevel < 3 || tianshi.currentLevel < 3 || xuemo.currentLevel < 3) {
+                val list = arrayListOf(tieqi, tianshi, xuemo).filter {
                     val r = it.currentLevel < 3
                     log("判断 ${it.heroName} 是否可以上，结果为 $r")
                     r
@@ -178,7 +178,7 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
                 step199 = 2
                 delay(300)//怕不同步，延迟300，满上萨满
 
-                return heros.upAny(tieqi, tianshi, yuren)
+                return heros.upAny(tieqi, tianshi, xuemo)
             }
         } else if (step199 == 2) {
 
@@ -202,7 +202,7 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
 
 
             if (carDoing.hasAllOpenSpace() || carDoing.hasNotFull()) {
-                return heros.upAny(zhanjiang, yuren, jiaonv, tieqi, tianshi, gugu, feiting)
+                return heros.upAny(zhanjiang, xuemo, jiaonv, tieqi, tianshi, gugu, feiting)
             } else {
                 while (step199 == 2 && curGuan == 199 && running) {
                     var dianmingIndex = carDoing.getHB199Selected()
@@ -219,7 +219,7 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
                         carDoing.downPosition(position199)
                         carDoing.downPosition(dianmingIndex)
                         position199 = -1
-                        return heros.upAny(zhanjiang, yuren, jiaonv, tieqi, tianshi, gugu, feiting)
+                        return heros.upAny(zhanjiang, xuemo, jiaonv, tieqi, tianshi, gugu, feiting)
                     }
                     delay(100)
                 }
@@ -233,11 +233,11 @@ class HBZTHeroDoingZiQiang2 : BaseSimpleHBHeroDoing() {
 
 
     fun fullBase(): Boolean {
-        return fulls(zhanjiang, tieqi, gugu, jiaonv, yuren, tianshi, feiting)
+        return fulls(zhanjiang, tieqi, gugu, jiaonv, xuemo, tianshi, feiting)
     }
 
     fun List<HeroBean?>.upBase(zhuangbei: (() -> Boolean)? = null): Int {
-        return upAny(zhanjiang, tieqi, gugu, jiaonv, yuren, tianshi, feiting, zhuangbei = zhuangbei)
+        return upAny(zhanjiang, tieqi, gugu, jiaonv, xuemo, tianshi, feiting, zhuangbei = zhuangbei)
     }
 
     private fun change2Tianshi3(guan: Int, otherGuanDeal: GuanDeal? = null) {

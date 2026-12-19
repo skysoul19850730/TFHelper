@@ -84,10 +84,10 @@ class XWZJHeroDoingJing1 : BaseSimpleXWHeroDoing() {
 //                carDoing.downHero(tianshi)
 //            }
 //        }
-        gudingShuaQiuTask("hunqiu",69,1600, overGuan = 70)
+        gudingShuaQiuTask("hunqiu",69,2600, overGuan = 70)
         addGuanDealWithHerosFull(75, listOf(sishen), listOf(tianshi))
 
-        gudingShuaQiuTask("hunqiu",78,1600, overGuan = 80)
+        gudingShuaQiuTask("hunqiu",78,2600, overGuan = 80)
 
         addGuanDeal(80) {
             onlyDo {
