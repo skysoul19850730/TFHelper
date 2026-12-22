@@ -9,7 +9,7 @@ import data.HeroCreator
  */
 class FYHero2 : BaseFengYun() {
 
-    val tieqi = HeroCreator.tieqi.create()
+    val tieqi = HeroCreator.gugong.create()
     val hugong = HeroCreator.hugong.create()
     val guangqiu = HeroCreator.guangqiu.create()
     val feiji = HeroCreator.feiji.create()

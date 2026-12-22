@@ -5,58 +5,90 @@ import kotlinx.coroutines.delay
 import java.awt.event.KeyEvent
 
 class XWZJHeroDoingZiQiang : BaseSimpleXWHeroDoing() {
-    val nvwang = HeroCreator.nvwang.create()
+    val xiaoye = HeroCreator.xiaoye.create()
     val zhanjiang = HeroCreator.zhanjiang.create()
     val xuemo = HeroCreator.xuemo.create()
     val feiting = HeroCreator.feiting.create()
     val gugu = HeroCreator.gugu.create()
 
     val hunqiu = HeroCreator.hunqiu.create()
-    val huanqiu = HeroCreator.huanqiu.create()
+    val haiyao = HeroCreator.haiyao.create()
 
     val tieqi = HeroCreator.tieqi.create()
     val guangqiu = HeroCreator.guangqiu.create()
-    val xiaoye = HeroCreator.xiaoye.create()
+    val sishen = HeroCreator.sishen.create()
 
+    var lastHun = 0L
 
+    private suspend fun backHun(index: Int,time:Long = 2000): Int {
+        if (index > -1) {
+            if (System.currentTimeMillis() - lastHun > time) {
+                lastHun = System.currentTimeMillis()
+                return index
+            } else {
+                delay(time - (System.currentTimeMillis() - lastHun))
+                lastHun = System.currentTimeMillis()
+                return index
+            }
+        }
+        return index
+    }
     override fun initHeroes() {
-        midHeros69 = listOf(tieqi,xuemo)
+        midHeros69 = listOf(tieqi,zhanjiang)
         super.initHeroes()
+        auto49 = true
         auto59 = true
-        heros = arrayListOf(nvwang, zhanjiang, xuemo, feiting, gugu, hunqiu, huanqiu, tieqi, guangqiu, xiaoye)
+//        g49StartBoss = {
+//            var index = it.indexOf(hunqiu)
+//            backHun(index)
+//        }
+        g69StartBoss = {it,step->
+            var index = it.indexOf(hunqiu)
+            if(index<0){
+                 -2
+            } else if (System.currentTimeMillis() - lastHun > if(step==1) 4000 else 5000) {
+                lastHun = System.currentTimeMillis()
+                index
+            } else {
+                -1
+            }
+        }
+        heros = arrayListOf(xiaoye, zhanjiang, xuemo, feiting, gugu, hunqiu, haiyao, tieqi, guangqiu, sishen)
         addGuanDeal(0) {
             over {
-                fulls(zhanjiang, gugu, feiting, hunqiu, xuemo, xiaoye, tieqi)
+                fulls(zhanjiang, gugu, feiting, xiaoye, xuemo, haiyao, tieqi)
             }
             chooseHero {
-                if (!zhanjiang.isInCar()) {
-                    return@chooseHero upAny(zhanjiang, feiting)
-                } else {
-                    if (!feiting.isInCar()) {
-                        return@chooseHero upAny(feiting, nvwang, zhanjiang)
-                    } else if (!nvwang.isInCar()) {
-                        return@chooseHero upAny(nvwang, zhanjiang, feiting)
-                    } else if (!xuemo.isInCar() || !tieqi.isInCar()) {
-                        return@chooseHero upAny(tieqi, xuemo, nvwang, zhanjiang, feiting)
-                    } else return@chooseHero upAny(
-                        xuemo, zhanjiang, nvwang, feiting,
-                        gugu, xiaoye, tieqi
-                    )
+                val list= listOf(feiting,xuemo,xiaoye,gugu,haiyao)
+                val listIn = list.filter { it.isInCar() }
+                if(carDoing.openCount()<2){
+                    upAny(list)
+                }else if(carDoing.openCount()<4){
+                    upAny(feiting,zhanjiang,tieqi,*listIn.toTypedArray())
+                }else{
+                    upAny(zhanjiang,xuemo,xiaoye,gugu,haiyao,tieqi,feiting)
                 }
             }
         }
 
-        changeZhuangbei(31, { yandou })
 
-        gudingShuaQiuTask("hunqiu",39,2500)
 
-        add49WithQiu(feiting,hunqiu,2500)
+        add49WithQiu(feiting,hunqiu,4000)
 
-//        add50(listOf(zhanjiang,feiting,nvwang,hunqiu,gugu,xuemo,xiaoye), listOf(xiaoye,xuemo))
+//        add50(listOf(zhanjiang,feiting,xiaoye,hunqiu,gugu,xuemo,sishen), listOf(sishen,xuemo))
 //        add69(auto = true)
-        addGuanDealWithHerosFull(51, listOf(feiting))
-        changeZhuangbei(61) { longxin }
-        add69()
+        addGuanDealWithHerosFull(51, listOf(feiting,sishen), listOf(haiyao))
+        add69(hunqiu = hunqiu)
+
+        gudingShuaQiuTask("hunqiu",78,2500, overGuan = 80)
+
+        addGuanDeal(80) {
+            onlyDo {
+                carDoing.carps.forEach {
+                    it.downHero()
+                }
+            }
+        }
         curGuanDeal = guanDealList.get(0)
     }
 

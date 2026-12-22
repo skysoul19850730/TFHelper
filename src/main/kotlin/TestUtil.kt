@@ -2,6 +2,7 @@ import data.MRect
 import data.toHSBFirst
 import io.github.mymonstercat.Model
 import io.github.mymonstercat.ocr.InferenceEngine
+import org.opencv.core.Rect
 import java.awt.Color
 import java.awt.image.BufferedImage
 import java.io.File
@@ -15,19 +16,19 @@ fun main() {
     val TEMP_FILE = File(System.getProperty("java.io.tmpdir"), "rapid_ocr_tmp.png")
     if (!TEMP_FILE.exists()) TEMP_FILE.createNewFile();
 
-    val folder = File("D:\\projects\\ideas\\TFHelper\\src\\main\\resources\\xiaochengxu\\xuanwo")
+    val folder = File("C:\\Users\\sqc\\Desktop\\ass")
     for(file in folder.listFiles().take(1)) {
         val img = getImageFromFile(file)
         ImageIO.write(img,"png",TEMP_FILE)
         println( ocr.runOcr(TEMP_FILE.absolutePath).strRes)
     }
 
-//    try {
-//        Class.forName("nu.pattern.OpenCV")
-//        nu.pattern.OpenCV.loadLocally()
-//    } catch (e: Exception) {
-//        System.loadLibrary(org.opencv.core.Core.NATIVE_LIBRARY_NAME)
-//    }
+    try {
+        Class.forName("nu.pattern.OpenCV")
+        nu.pattern.OpenCV.loadLocally()
+    } catch (e: Exception) {
+        System.loadLibrary(org.opencv.core.Core.NATIVE_LIBRARY_NAME)
+    }
     val start = System.currentTimeMillis()
 
 //    var carDoing = CarDoing(0, CarDoing.CheType_MaChe)
@@ -71,14 +72,16 @@ fun main() {
 //    getSmallImg()
 
 
-
-
-
-
-    for(file in folder.listFiles()) {
+    val files = folder.listFiles().filter { !it.name.startsWith("ic") }
+    for (file in files) {
         val img = getImageFromFile(file)
-        ImageIO.write(img,"png",TEMP_FILE)
-        println( ocr.runOcr(TEMP_FILE.absolutePath).strRes)
+//        val rect = MRect.createWH(670, 277, 234, 167)
+        println()
+        println("cur file :${file.name}")
+       val s = CardDigitRecognizer4Anyue179.recognize(img)
+        println(s)
+//        ImageIO.write(img.getSubImage(rect), "png", TEMP_FILE)
+//        println(ocr.runOcr(TEMP_FILE.absolutePath).strRes)
     }
 
 //    while(System.currentTimeMillis() - start<10000){

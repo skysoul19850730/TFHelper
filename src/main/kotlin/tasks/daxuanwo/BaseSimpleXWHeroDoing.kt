@@ -33,6 +33,7 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
     var midHeros69: List<HeroBean>? = null
 
     var auto29 = true
+    var auto49 = false
     var auto59 = true
     var auto79 = true
     var auto89 = true
@@ -85,9 +86,9 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
     }
 
 
-    fun add50(fullsHeros: List<HeroBean>, midHeros: List<HeroBean>,onlySetMid:Boolean = false) {
+    fun add50(fullsHeros: List<HeroBean>, midHeros: List<HeroBean>, onlySetMid: Boolean = false) {
         midHeros69 = midHeros
-        if(onlySetMid)return
+        if (onlySetMid) return
         //这里要晚一点
         addGuanDeal(52) {
             over {
@@ -193,6 +194,9 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
                     }
                 }
             }
+            onStart {
+                start49Listener()
+            }
             des = "需要切的时候按0，会自动下卡再上卡，收集完成后按3，切换的卡会上满"
         }
     }
@@ -293,7 +297,7 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
                 }
             }
             onStart {
-//                start49Listener()
+                start49Listener()
             }
             des = "需要切的时候按0，会自动下卡再上卡，收集完成后按3，切换的卡会上满"
         }
@@ -343,7 +347,7 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
         super.onGuangqiuPost()
     }
 
-    fun add69(fixeMidHeros: List<HeroBean>? = null, hunqiu: HeroBean? = null,auto:Boolean = false) {
+    fun add69(fixeMidHeros: List<HeroBean>? = null, hunqiu: HeroBean? = null, auto: Boolean = false) {
         if (fixeMidHeros != null) {//这种是为了 类似天使这种只能68，69再上，防止抢兵的，中间先上别的，68的时候再修正成天使
 
             addGuanDealWithHerosFull(68, fixeMidHeros, midHeros69?.filter {
@@ -444,10 +448,10 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
 //                            delay(50)
 //                        }
 
-                        XueLiang.observerXueDown(0.5f) {
+                        XueLiang.observerXueDown(0.4f) {
                             g69State != 1 || curGuan > 69
                         }
-                        delay(500)
+                        delay(1000)
                         g69State = 0
 
                         return@chooseHero ind
@@ -460,31 +464,35 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
                 g69allNeedStar = midHeros69!!.sumOf {
                     it.fullStarNum
                 }
-                if(auto) {
-                    start69Listener()
-                }
+//                if(auto) {
+                start69Listener(auto)
+//                }
             }
 
             des = "69关，按0依次执行 下中间两个或上满中间两个"
         }
     }
 
-    private fun start69Listener(){
+    private fun start69Listener(auto: Boolean) {
 
         val checkRect = MRect.createWH(78, 326, 205, 55)
         val platImg = getImageFromRes("${Config.platName}/tezheng/xuanwo/wx69.png")
         GlobalScope.launch {
-            while(curGuan == 69 && running){
+            while (curGuan == 69 && running) {
                 val img = getImage(checkRect)
-                MainData.curGuanKaDes.value="69关，正在检测标记"
-                log(MainData.curGuanKaDes.value,true)
-                if(img.hasImage(platImg,true)){
-                    MainData.curGuanKaDes.value="检测到标记，4秒后下卡"
+                MainData.curGuanKaDes.value = "69关，正在检测标记"
+                log(MainData.curGuanKaDes.value, true)
+
+                if (img.hasImage(platImg, true)) {
+                    MainData.curGuanKaDes.value = "检测到标记，4秒后下卡"
+                    App.save()
                     log(MainData.curGuanKaDes.value)
                     delay(3000)
-                    g69State = 1
-                    MainData.curGuanKaDes.value="发出下卡指令，10秒后再检测"
-                    log(MainData.curGuanKaDes.value,true)
+                    if (auto) {
+                        g69State = 1
+                    }
+                    MainData.curGuanKaDes.value = "发出下卡指令，10秒后再检测"
+                    log(MainData.curGuanKaDes.value, true)
                     delay(10000)//等10秒再验，可能不止10秒，得普攻4下左右吧
                 }
                 delay(200)
@@ -514,24 +522,24 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
             if (guan == 59) {
                 WX59.autoDo(auto59)
             }
-//            if (guan == 79 && auto79) {
-//
-//                val mRects = arrayListOf<MRect>()
-//                mRects.addAll(carDoing.carps.map {
-//                    it.mRect.scale(0.3f)
-//                })
-//
-//                //尝试帮队友点击气泡
-//                val otherCar = otherCarDoing.carps.map {
-//                    it.mRect.scale(0.3f)
-//                }
-//
-//                mRects.addAll(otherCar)
-//
-//                WX79.autoDo(mRects) {
-//                    curGuan > 79
-//                }
-//            }
+            if (guan == 79 && auto79) {
+
+                val mRects = arrayListOf<MRect>()
+                mRects.addAll(carDoing.carps.map {
+                    it.mRect.scale(0.3f)
+                })
+
+                //尝试帮队友点击气泡
+                val otherCar = otherCarDoing.carps.map {
+                    it.mRect.scale(0.3f)
+                }
+
+                mRects.addAll(otherCar)
+
+                WX79.autoDo(mRects) {
+                    curGuan > 79
+                }
+            }
             if (guan == 89 && auto89) {
                 WX89.autoDo {
                     curGuan > 89
@@ -628,10 +636,15 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
 
     }
 
+    open fun on49Do(pos: Int, name: String) {
+
+    }
+
     fun start49Listener() {
+        if(!auto49)return
         GlobalScope.launch {
             delay(16000)//废话
-            val targetRect = MRect.createWH(337, 320, 424, 80)
+            val targetRect = MRect.createWH(0, 320, 990, 80)
             val folder = "${Config.platName}/tezheng/xuanwo/xw49/"
             val pjv = getImageFromRes("${folder}tjn_1.png") to "jv"
             val psm = getImageFromRes("${folder}tsm_1.png") to "sm"
@@ -640,6 +653,8 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
 
             val plats = listOf(pjv, psm, psy, pzhu)
             var jvsmCount = 0
+            var smRead = false
+            var jvRead = false
             while (curGuan == 49 && g49 < 2) {
                 delay(100)
                 val img = getImage(targetRect)
@@ -649,33 +664,63 @@ abstract class BaseSimpleXWHeroDoing() : SimpleHeZuoHeroDoing(), UIKeyListenerMa
 
                     val pair = slidingPixelMatch(plat.first, img)
                     log(" ${pair.first} 位置${pair.second?.x} 名字;${plat.second}")
+                    //左380，右683 日志。自己留点操作空间，左390，右675
                     if (pair.first > 0.15) {
-                        log(" ${pair.first} 位置${pair.second?.x} 名字;${plat.second}")
+                        log("when 0.15 rate: ${pair.first} 位置${pair.second?.x} 名字;${plat.second}")
 
-                        if(plat == psm || plat==pjv){
-                            jvsmCount++
-                            if(carDoing.chePosition==0){//左车立马下
-                                g49 = 1
-                            }else{//右 不动
+                        if (plat == psm || plat == pjv) {
+                            //防止delay后，还识别到萨满娇女的
+                            if (plat == psm && smRead) {
+                            } else if (plat == pjv && jvRead) {
+
+                            } else {
+                                if (plat == psm) {
+                                    smRead = true
+                                }
+                                if (plat == pjv) {
+                                    jvRead = true
+                                }
+
+                                jvsmCount++
+                                if (carDoing.chePosition == 0) {//左车立马下
+                                    g49 = 1
+                                } else {//右 不动
+                                }
+                                if (jvsmCount < 2) {
+                                    delay(14000)
+                                } else {
+                                    delay(5000)//这里要等一下，否则上面刚=1，这里立马=2
+                                    g49 = 2//出两个萨满了，就可以满卡了
+                                }
                             }
-                            if(jvsmCount<2){
-                                delay(14000)
-                            }else{
-                                g49 = 2//出两个萨满了，就可以满卡了
-                            }
-                        }else{
+                        } else {
                             //海妖和猪
-                            if(carDoing.chePosition==0){
-                                delay(2800)
-                                g49 = 1
-                                delay(10500)//这里早点
-                                g49 =1
-                                delay(1000)
-                            }else{
-                                delay(8500)
-                                g49=1
-                                delay(5500)
+                            val x = pair.second?.x?:-1
+                            MainData.curGuanKaDes.value = "识别到${plat.second} 位置 X：${pair.second?.x}"
+                            if(x>0){
+
+                                if(x<410 && carDoing.chePosition == 0){
+                                    g49 = 1
+                                    delay(3000)
+                                }
+                                if(x>660 && carDoing.chePosition !=0){
+                                    g49 = 1
+                                    delay(3000)
+                                }
+
                             }
+
+//                            if (carDoing.chePosition == 0) {
+//                                delay(2800)
+//                                g49 = 1
+//                                delay(10500)//这里早点
+//                                g49 = 1
+//                                delay(1000)
+//                            } else {
+//                                delay(8500)
+//                                g49 = 1
+//                                delay(5500)
+//                            }
                         }
 
                     }

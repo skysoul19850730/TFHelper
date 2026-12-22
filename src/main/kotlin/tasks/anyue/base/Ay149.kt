@@ -21,7 +21,7 @@ import java.io.File
 //2.如果是左车，逻辑就要变成，上来就下一张卡，保持平衡， 需要再下一张卡才能风向右边。延迟一秒后，赶紧上来，保持平衡
 class Ay149(val heroDoing: BaseAnYueHeroDoing, var downHero1: HeroBean, var downHero2: HeroBean) : AnSub {
 
-    var isLeft = heroDoing.chePosition == 0
+    val isLeft get() = heroDoing.chePosition == 0
     var guanStartTime = 0L
     var fengCheckTimeList = arrayListOf<Long>()
     override fun addToHeroDoing() {
@@ -77,7 +77,7 @@ class Ay149(val heroDoing: BaseAnYueHeroDoing, var downHero1: HeroBean, var down
                         delay(100)
                     }
                     if (state == 1 || state==5) {//紫风飞5秒
-                        delay(4000)
+                        delay(3600)
                     }
                     //下俩，飞右边去
                     if (state != 3) {
@@ -121,7 +121,7 @@ class Ay149(val heroDoing: BaseAnYueHeroDoing, var downHero1: HeroBean, var down
                     delay(100)
                 }
                 if (state == 1 || state == 5) {
-                    delay(4000)
+                    delay(3600)
                 }
                 return needUp
             } else {

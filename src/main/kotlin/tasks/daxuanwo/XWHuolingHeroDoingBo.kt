@@ -25,9 +25,11 @@ class XWHuolingHeroDoingBo : BaseSimpleXWHeroDoing() {
     private suspend fun backHun(index: Int): Int {
         if (index > -1) {
             if (System.currentTimeMillis() - lastHun > 2000) {
+                lastHun = System.currentTimeMillis()
                 return index
             } else {
                 delay(2000 - (System.currentTimeMillis() - lastHun))
+                lastHun = System.currentTimeMillis()
                 return index
             }
         }

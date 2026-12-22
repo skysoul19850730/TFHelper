@@ -6,6 +6,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import tasks.XueLiang
+import tasks.anyue.base.Ay179
 import tasks.anyue.base.BaseAnYueHeroDoing
 
 class AYWuZhanHeroDoingZQ5 : BaseAnYueHeroDoing() {
@@ -92,6 +93,22 @@ class AYWuZhanHeroDoingZQ5 : BaseAnYueHeroDoing() {
         add139(false)
 
         add149(feiting,gugu)
+
+        addGuanDeal(151) {
+            over { sishen.isInCar() }
+            chooseHero { upAny(sishen) }
+            onStart {
+                carDoing.downHero(tuling)
+            }
+        }
+
+        //战将会轻易打爆牌
+        addGuanDealWithHerosFull(171, listOf(tianshi), listOf(zhanjiang), useGuang = false)
+
+        //目前就只打印识别 测试，而且目前主卡不好控制伤害（用咕咕感觉小野可能没速度，会死。其他都是成长的，不能上下）
+        //等冰皮，或者后面阵容有方便上下就调整伤害的，比如如果1个死神就能抗住，这里上下战将就行（没5战只有10%，上战将后，铁骑80，战将一星融的石头就35+25=60.也就是140.
+        //血魔从10%打到90%。就能打爆了
+        Ay179(this).addToHeroDoing()
 
         curGuanDeal = guanDealList.get(0)
     }
