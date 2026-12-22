@@ -26,6 +26,7 @@ import tasks.huodong.fengyun.FYHero1
 import tasks.huodong.fengyun.FYHero2
 import tasks.huodong.fengyun.FYHero3
 import tasks.huodong.fengyun.FYHero4
+import tasks.huodong.fengyun2.FY2Hero1
 
 object HuodongUtil {
     var state = mutableStateOf(false)
@@ -58,7 +59,7 @@ object HuodongUtil {
 
 
 
-    var huodongStartTime = LocalDate.of(2026, 12, 1)
+    var huodongStartTime = LocalDate.of(2026, 12, 22)
     var perCircleDate = 7// 7天一轮，担心不是七天
     private fun getHuodongDoing():HeroDoing?{
         if(mModel == 1002){
@@ -70,7 +71,7 @@ object HuodongUtil {
         var today = LocalDate.now()
         var dayDt = abs( ChronoUnit.DAYS.between(today, huodongStartTime).toInt())
         return when(dayDt%perCircleDate){
-            0-> FYHero1()
+            0-> FY2Hero1()
             1-> FYHero2()
             2-> FYHero3()
             3-> FYHero4()
